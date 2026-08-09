@@ -1,0 +1,29 @@
+This section represents a certificate system for Amigreen Club.
+
+Design a user dashboard where certificates are displayed.
+
+Features:
+
+1. When a user signs up:
+- Show a "Joining Certificate"
+- Certificate should display user's name
+
+2. When a user participates in events:
+- Show event certificates
+- Each certificate includes event name and user name
+
+3. Certificate display:
+- Show certificate as a card
+- Include preview image
+- Include button: "Download Certificate"
+
+4. Layout:
+- Clean modern dashboard
+- Certificates arranged in grid or list
+
+5. UI behavior:
+- Clicking certificate opens preview
+- Download button visible below each certificate
+
+Note:
+This is UI only. Backend logic will be implemented later.

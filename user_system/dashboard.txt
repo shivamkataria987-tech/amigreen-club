@@ -1,0 +1,17 @@
+Create a user dashboard page.
+
+Sections:
+
+1. Profile info (name, email)
+
+2. Certificates section:
+- Show joining certificate
+- Show event certificates
+- Each certificate has preview and download button
+
+3. Events section:
+- Show events participated
+
+Design:
+- Card layout
+- Clean and professional

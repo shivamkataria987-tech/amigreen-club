@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .page-header { background-color: var(--primary); color: var(--white); padding: 150px 20px 80px; text-align: center; }
+    .event-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: var(--transition-smooth);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .event-img { width: 100%; height: 200px; object-fit: cover; }
+    .event-content { padding: 25px; flex-grow: 1; display:flex; flex-direction:column; }
+    .event-date { color: var(--secondary); font-weight: 600; margin-bottom: 10px; font-size: 14px; }
+    .event-title { color: var(--text-dark); margin-bottom: 15px; font-size: 22px; }
+    p { font-size: 15px; margin-bottom: 20px; line-height: 1.5; flex-grow: 1; }
+  
+    .carousel-container { position: relative; width: 100%; height: 200px; display: flex; align-items: center; overflow: hidden; background: #000; }
+    .carousel-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
+    .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: #fff; border: none; padding: 10px; cursor: pointer; z-index: 10; font-size: 18px; border-radius: 50%; opacity: 0; transition: opacity 0.3s; }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .event-card:hover .carousel-btn { opacity: 1; }
+    .carousel-btn:hover { background: rgba(0,0,0,0.8); }
+</style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html" style="font-weight:700;">Events</a></li>
+      <li><a href="donation.html">Donate</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <div class="container fade-in">
+      <h1>Our Events</h1>
+      <p style="color:var(--accent); font-size:18px;">Join us in our upcoming and past initiatives to make a real difference.</p>
+    </div>
+  </header>
+
+  <section class="section container">
+    <div class="grid grid-3">
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/convocation 2026/Convocation 2025 pics/WhatsApp Image 2026-04-01 at 12.54.45 AM (1).jpeg" alt="convocation 2026">
+            <img src="events/convocation 2026/Convocation 2025 pics/WhatsApp Image 2026-04-01 at 12.54.45 AM (2).jpeg" alt="convocation 2026">
+            <img src="events/convocation 2026/Convocation 2025 pics/WhatsApp Image 2026-04-01 at 12.54.45 AM (3).jpeg" alt="convocation 2026">
+            <img src="events/convocation 2026/Convocation 2025 pics/WhatsApp Image 2026-04-01 at 12.54.45 AM.jpeg" alt="convocation 2026">
+            <img src="events/convocation 2026/Convocation 2025 pics/WhatsApp Image 2026-04-01 at 12.54.46 AM (1).jpeg" alt="convocation 2026">
+            <img src="events/convocation 2026/Convocation 2025 pics/WhatsApp Image 2026-04-01 at 12.54.46 AM.jpeg" alt="convocation 2026">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Convocation 2026</h3>
+          <p>Amigreen volounteer's managed the whole convocation program held at Bharat Mandapam.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/Gaushala Chalo Initiative/Gaushala chlo Initiative/pic_1.jpeg" alt="Gaushala Chalo Initiative">
+            <img src="events/Gaushala Chalo Initiative/Gaushala chlo Initiative/pic_2.jpeg" alt="Gaushala Chalo Initiative">
+            <img src="events/Gaushala Chalo Initiative/Gaushala chlo Initiative/pic_3.jpeg" alt="Gaushala Chalo Initiative">
+            <img src="events/Gaushala Chalo Initiative/Gaushala chlo Initiative/pic_4.jpeg" alt="Gaushala Chalo Initiative">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Gaushala Chalo Initiative</h3>
+          <p>In this initiative, Amigreen club's member feeds cows in our campus.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/janmashtami Event with Iskon/Janmashtami pics/Janmashtami pic_1.jpeg" alt="janmashtami Event with Iskon">
+            <img src="events/janmashtami Event with Iskon/Janmashtami pics/Janmashtami pic_2.jpeg" alt="janmashtami Event with Iskon">
+            <img src="events/janmashtami Event with Iskon/Janmashtami pics/Janmashtami pic_3.jpeg" alt="janmashtami Event with Iskon">
+            <img src="events/janmashtami Event with Iskon/Janmashtami pics/Janmashtami pic_4.jpeg" alt="janmashtami Event with Iskon">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Janmashtami Event With Iskon</h3>
+          <p>We had conducted Janmashtami event in Amity Campus Haryana. Folks from Vrindavan came and made this event a big success.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/KBC Event/KBC event pics/KBC event pic_1.jpeg" alt="KBC Event">
+            <img src="events/KBC Event/KBC event pics/KBC event pic_2.jpeg" alt="KBC Event">
+            <img src="events/KBC Event/KBC event pics/KBC event pic_3.jpeg" alt="KBC Event">
+            <img src="events/KBC Event/KBC event pics/KBC event pic_4.jpeg" alt="KBC Event">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Kbc Event</h3>
+          <p>we have conducted a game inspired from KBC show in which there was quiz related to animals and the winner got cash price.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/Orientation/Orientation pics/Orientation_pic_1.jpeg" alt="Orientation">
+            <img src="events/Orientation/Orientation pics/Orientation_pic_2.jpeg" alt="Orientation">
+            <img src="events/Orientation/Orientation pics/Orientation_pic_3.jpeg" alt="Orientation">
+            <img src="events/Orientation/Orientation pics/Orientation_pic_4.jpeg" alt="Orientation">
+            <img src="events/Orientation/Orientation pics/Orientation_pic_5.jpeg" alt="Orientation">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Orientation</h3>
+          <p>Amigreen club did a great job during orientation. we have helped students regarding their doubts and  managing the crowd.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/Parayavaran Mitra and Animal Rescue Squad/Paryavaran Mitra and Animal Rescue Squad pics/pic_1.jpeg" alt="Parayavaran Mitra and Animal Rescue Squad">
+            <img src="events/Parayavaran Mitra and Animal Rescue Squad/Paryavaran Mitra and Animal Rescue Squad pics/pic_2.jpeg" alt="Parayavaran Mitra and Animal Rescue Squad">
+            <img src="events/Parayavaran Mitra and Animal Rescue Squad/Paryavaran Mitra and Animal Rescue Squad pics/pic_3.jpeg" alt="Parayavaran Mitra and Animal Rescue Squad">
+            <img src="events/Parayavaran Mitra and Animal Rescue Squad/Paryavaran Mitra and Animal Rescue Squad pics/pic_4.jpeg" alt="Parayavaran Mitra and Animal Rescue Squad">
+            <img src="events/Parayavaran Mitra and Animal Rescue Squad/Paryavaran Mitra and Animal Rescue Squad pics/pic_5.jpeg" alt="Parayavaran Mitra and Animal Rescue Squad">
+            <img src="events/Parayavaran Mitra and Animal Rescue Squad/Paryavaran Mitra and Animal Rescue Squad pics/pic_6.jpeg" alt="Parayavaran Mitra and Animal Rescue Squad">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Parayavaran Mitra And Animal Rescue Squad</h3>
+          <p>Paryavaran Mitra Initiative we have started to promote awareness among student about nurturing our mother earth With addition of Animal Rescue Squad which give instant aid to any animal facing injuries.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_1.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_2.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_3.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_4.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_5.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_6.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+            <img src="events/Pyar Ki Roti and Panni Ka Pyala event/Pyar ki Roti Initiative Pics/pyar ki roti initiative pic_7.jpeg" alt="Pyar Ki Roti and Panni Ka Pyala event">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Pyar Ki Roti And Panni Ka Pyala Event</h3>
+          <p>The main of this Initiative to feed all the animals
+ in Amity University Haryana.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/Vrindavan Chandradaya Visit/Vrindavan Chandradaya Visit pics/pic_1.jpeg" alt="Vrindavan Chandradaya Visit">
+            <img src="events/Vrindavan Chandradaya Visit/Vrindavan Chandradaya Visit pics/pic_2.jpeg" alt="Vrindavan Chandradaya Visit">
+            <img src="events/Vrindavan Chandradaya Visit/Vrindavan Chandradaya Visit pics/pic_3.jpeg" alt="Vrindavan Chandradaya Visit">
+            <img src="events/Vrindavan Chandradaya Visit/Vrindavan Chandradaya Visit pics/pic_4.jpeg" alt="Vrindavan Chandradaya Visit">
+            <img src="events/Vrindavan Chandradaya Visit/Vrindavan Chandradaya Visit pics/pic_5.jpeg" alt="Vrindavan Chandradaya Visit">
+            <img src="events/Vrindavan Chandradaya Visit/Vrindavan Chandradaya Visit pics/pic_6.jpeg" alt="Vrindavan Chandradaya Visit">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Vrindavan Chandradaya Visit</h3>
+          <p>We have organised a visit to Vrindavan with our collaborator folk Vrindavan.</p>
+        </div>
+      </div>
+      <div class="event-card fade-in">
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <img src="events/Waste to Wonder Intiative/Waste to Wonder Initiative Pics/pic_1.jpeg" alt="Waste to Wonder Intiative">
+            <img src="events/Waste to Wonder Intiative/Waste to Wonder Initiative Pics/pic_2.jpeg" alt="Waste to Wonder Intiative">
+            <img src="events/Waste to Wonder Intiative/Waste to Wonder Initiative Pics/pic_3.jpeg" alt="Waste to Wonder Intiative">
+            <img src="events/Waste to Wonder Intiative/Waste to Wonder Initiative Pics/pic_4.jpeg" alt="Waste to Wonder Intiative">
+            <img src="events/Waste to Wonder Intiative/Waste to Wonder Initiative Pics/pic_5.jpeg" alt="Waste to Wonder Intiative">
+          </div>
+          <button class="carousel-btn prev">&#10094;</button>
+          <button class="carousel-btn next">&#10095;</button>
+        </div>
+        <div class="event-content">
+          <h3 class="event-title">Waste To Wonder Intiative</h3>
+          <p>From Waste to Wonder Initiative : The 'Waste to Best' Initiative
+
+Our innovative "Amigreen" Waste to
+Best" programme transforms discarded
+materials into useful products,
+promoting sustainability and creativity
+within our community.
+
+100+ copies of "Amigreen" Waste to
+Best" donated to slum areas,
+fostering sustainable practices.
+3+ innovative items are currently in
+the patent process, showcasing our
+commitment to eco-innovation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+
+  <script>
+    document.querySelectorAll('.carousel-container').forEach(container => {
+      const track = container.querySelector('.carousel-track');
+      const prevBtn = container.querySelector('.prev');
+      const nextBtn = container.querySelector('.next');
+      
+      if(prevBtn && nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+        });
+        prevBtn.addEventListener('click', () => {
+          track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

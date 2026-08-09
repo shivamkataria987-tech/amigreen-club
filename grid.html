@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { background: #333; margin: 0; padding: 20px; }
+    .container { position: relative; width: 826px; height: 1090px; margin: 0 auto; box-shadow: 0 0 20px black; }
+    img { position: absolute; top: 0; left: 0; width: 826px; height: 1090px; opacity: 0.8; }
+    .line { position: absolute; left: 0; width: 100%; height: 1px; background: rgba(255,0,0,0.3); }
+    .line.major { background: red; }
+    .label { position: absolute; left: 5px; color: red; font-size: 11px; font-weight: bold; background: white; padding: 1px; }
+  </style>
+</head>
+<body>
+  <div class="container" id="grid">
+    <img src="certificates/event-certificate/event_certificate.PNG">
+    <script>
+      const container = document.getElementById('grid');
+      for (let y = 400; y < 800; y += 5) {
+        const isMajor = y % 25 === 0;
+        const line = document.createElement('div');
+        line.className = 'line' + (isMajor ? ' major' : '');
+        line.style.top = y + 'px';
+        container.appendChild(line);
+        
+        if (isMajor) {
+          const label = document.createElement('div');
+          label.className = 'label';
+          label.style.top = (y - 7) + 'px';
+          label.textContent = y;
+          container.appendChild(label);
+        }
+      }
+    </script>
+  </div>
+</body>
+</html>

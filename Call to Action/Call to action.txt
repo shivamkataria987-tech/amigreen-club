@@ -1,0 +1,12 @@
+Create a call-to-action section.
+
+Text:
+"Join the Movement"
+
+Button:
+"Become a Volunteer"
+
+Design:
+- Full-width section
+- Green background
+- Center aligned text

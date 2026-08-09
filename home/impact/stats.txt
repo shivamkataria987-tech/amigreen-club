@@ -1,0 +1,23 @@
+Create an Impact Statistics section.
+
+Layout:
+- Horizontal card layout (3 or 4 cards)
+
+Content:
+- 50+ Campaigns Organized
+- 200+ Volunteers
+- 1000+ Lives Impacted
+- Active in Multiple Regions
+
+Design:
+- Each stat in a card
+- Include icon + number + label
+- Highlight numbers in bold
+
+Animation:
+- Count-up animation for numbers
+- Hover effect on cards
+
+Style:
+- Clean, modern
+- Green accent colors

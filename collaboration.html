@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborations - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .page-header { background-color: var(--primary); color: var(--white); padding: 150px 20px 80px; text-align: center; }
+    .collab-card {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+      transition: var(--transition-smooth);
+    }
+    .collab-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    @media (max-width: 768px) {
+      .collab-card { flex-direction: column; text-align: center; }
+    }
+    .collab-logo {
+      flex-shrink: 0;
+      width: 150px;
+      height: 150px;
+      background: var(--bg-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .collab-content h3 { color: var(--text-dark); margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#" style="font-weight:700;">Collaborations</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <div class="container fade-in">
+      <h1>Our Collaborations</h1>
+      <p style="color:var(--accent); font-size:18px;">Partnering with visionaries to amplify our impact.</p>
+    </div>
+  </header>
+
+  <section class="section container">
+    
+    <div class="collab-card fade-in delay-100">
+      <div class="collab-logo" style="background:transparent;"><img src="home/collaboration_preview/INDGenius_logo.jpeg" alt="Indgenius" style="max-width:100%; max-height:100%; object-fit:contain;"></div> 
+      <div class="collab-content">
+        <h3>Indgenius India</h3>
+        <p>Dedicated to promoting cultural awareness and deep-rooted Indian traditions. We collaborated to conduct awareness drives highlighting our shared roots and environmental responsibility within our traditional ethos.</p>
+      </div>
+    </div>
+
+    <div class="collab-card fade-in delay-200">
+      <div class="collab-logo" style="background:transparent;"><img src="home/collaboration_preview/Mind_Mining_logo.jpeg" alt="Mind Mining" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+      <div class="collab-content">
+        <h3>Folk Vrindavan</h3>
+        <p>An amazing initiative aimed at youth empowerment and spiritual well-being. Our joint efforts focused on the Janmashtami event and volunteering drives at local ashrams and gaushalas.</p>
+      </div>
+    </div>
+    
+    <div class="collab-card fade-in delay-300">
+      <div class="collab-logo" style="background:transparent;"><img src="home/collaboration_preview/Gameverse_logo.jpeg" alt="Gameverse" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+      <div class="collab-content">
+        <h3>Gameverse</h3>
+        <p>Combining technology and entertainment with social cause. We partnered with Gameverse to host a charity stream event resulting in funds raised specifically for our Stray Animal Medical Relief program.</p>
+      </div>
+    </div>
+
+    <div class="collab-card fade-in delay-300">
+      <div class="collab-logo" style="background:transparent;"><img src="home/collaboration_preview/Nightcode_Studio_logo.jpeg" alt="Nightcode Studio" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+      <div class="collab-content">
+        <h3>Nightcode Studio</h3>
+        <p>Our technical partners in crime. Nightcode Studio provided essential technical backing for our club management, enhancing our digital outreach and helping us establish a seamless member onboarding platform.</p>
+      </div>
+    </div>
+
+    <div class="collab-card fade-in delay-300">
+      <div class="collab-logo" style="background:transparent;"><img src="home/collaboration_preview/Rastra_Pratham_logo.jpeg" alt="Rashtra Pratham" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+      <div class="collab-content">
+        <h3>Signature Global</h3>
+        <p>Collaborated to conduct extensive tree plantation drives under our 'One Follow = One Tree' initiative in various locations, working towards greener cityscapes.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

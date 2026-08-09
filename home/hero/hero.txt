@@ -1,0 +1,27 @@
+Create a powerful hero section for Amigreen Club.
+
+Design:
+- Full-width background with video (hero-video.mp4)
+- If video not available, use hero.jpg
+- Add a dark overlay (30–40%) for text readability
+
+Content:
+- Title: "Amigreen Club – For Animals, Nature & Society"
+- Subtitle: "Working towards a greener, kinder, and more sustainable future"
+
+Buttons:
+- Primary: "Join Us"
+- Secondary: "Explore Our Work"
+
+Layout:
+- Center aligned text
+- Large bold heading
+- Clean spacing
+
+Animation:
+- Smooth fade-in on load
+- Button hover effects
+
+Style:
+- Eco-friendly green theme
+- Modern and professional look

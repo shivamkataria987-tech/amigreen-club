@@ -1,0 +1,25 @@
+Create an Activities section to showcase Amigreen Club work.
+
+Layout:
+- Grid layout (3 cards)
+
+Each card includes:
+- Image (activity images)
+- Title
+- Short description
+
+Content Examples:
+- Animal Rescue & Care
+- Tree Plantation Drives
+- Social Awareness Campaigns
+
+Design:
+- Card-based layout
+- Image on top, text below
+
+Interaction:
+- Hover effect (zoom + shadow)
+
+Style:
+- Clean and modern
+- Balanced spacing

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigreen Club – For Animals, Nature & Society</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Hero Specific */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      object-fit: cover;
+      /* Force hardware acceleration and high-quality upscaling */
+      image-rendering: high-quality;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    .hero-content h1 {
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .hero-content p {
+      color: var(--white);
+      font-size: clamp(18px, 2.5vw, 22px);
+      margin-bottom: 40px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    .hero-buttons .btn-outline {
+      border-color: var(--white);
+      color: var(--white);
+    }
+    .hero-buttons .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--text-dark);
+    }
+
+    /* About Preview */
+    .about-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .about-preview { grid-template-columns: 1fr; }
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      background-color: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .stats-card {
+      padding: 30px;
+      border-radius: var(--border-radius);
+      background: rgba(255,255,255,0.1);
+      transition: var(--transition-smooth);
+    }
+    .stats-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,255,255,0.2);
+    }
+    .stats-card h2 {
+      color: var(--white);
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    
+    /* Activities Cards */
+    .activity-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: var(--transition-smooth);
+    }
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .activity-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .activity-card:hover img {
+      transform: scale(1.05);
+    }
+    .activity-content {
+      padding: 25px;
+    }
+    
+    /* Collaborations */
+    .collab-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .collab-logo {
+      width: 160px; /* Force perfect square */
+      height: 160px; /* Force perfect square */
+      border-radius: 50%; /* Force perfect circle mask */
+      overflow: hidden; /* Hide anything outside circle */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+    .collab-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Fill the entire circle beautifully */
+    }
+    .collab-logo:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    /* Collab Modal */
+    #collab-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    #collab-modal.active { display: flex; }
+    .collab-modal-content {
+      background: var(--white);
+      color: var(--text-dark);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      max-width: 500px;
+      text-align: center;
+      position: relative;
+    }
+    .collab-modal-close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* Video Showcase */
+    .video-showcase {
+      text-align: center;
+    }
+    .video-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .video-container video {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      /* Ultra HD specific directives */
+      image-rendering: high-quality;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background-color: var(--secondary);
+      color: var(--white);
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .cta-section h2 {
+      color: var(--white);
+      font-size: clamp(36px, 4vw, 48px);
+      margin-bottom: 30px;
+    }
+    .cta-section .btn {
+      background-color: var(--white);
+      color: var(--primary);
+      font-size: 18px;
+      padding: 15px 40px;
+    }
+    .cta-section .btn:hover {
+      background-color: var(--bg-color);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo" data-text="white">Amigreen</a>
+    <div class="hamburger" id="hamburger">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="donation.html">Donate</a></li>
+      <li><a href="notifications.html">Notifications</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn" style="color:var(--white);">Login / Signup</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="home/hero/website_video.mp4" type="video/mp4"> <!-- Correct path based on listing -->
+      <!-- Fallback image here if video fails -->
+      <img src="home/hero/website_home_pic.jpeg" alt="Activities Background">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content fade-in">
+      <h1>Amigreen Club – For Animals, Nature & Society</h1>
+      <p>Working towards a greener, kinder, and more sustainable future</p>
+      <div class="hero-buttons">
+        <a href="contact.html" class="btn">Join Us</a>
+        <a href="about.html" class="btn btn-outline">Explore Our Work</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Preview -->
+  <section class="section container about-preview fade-in">
+    <div class="about-image">
+      <img src="home/about_preview/preview_pics/preview_pics_1.jpeg" alt="About Amigreen Club">
+    </div>
+    <div class="about-text fade-in delay-200">
+      <h2>About Amigreen</h2>
+      <p>Amigreen Club is an animal and environmental welfare organization dedicated to creating a positive impact on society. We focus on animal care, environmental sustainability, and community engagement.</p>
+      <p>Together, we nurture life and promote harmony between humans, animals, and nature.</p>
+      <a href="about.html" class="btn">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Impact Statistics -->
+  <section class="stats-section fade-in">
+    <div class="container grid grid-4">
+      <div class="stats-card">
+        <h2 class="stat-number" data-target="50">0</h2>
+        <p>Campaigns Organized</p>
+      </div>
+      <div class="stats-card">
+        <h2 class="stat-number" data-target="200">0</h2>
+        <p>Volunteers</p>
+      </div>
+      <div class="stats-card">
+        <h2 class="stat-number" data-target="1000">0</h2>
+        <p>Lives Impacted</p>
+      </div>
+      <div class="stats-card">
+        <h2 class="stat-number" data-target="5">0</h2>
+        <p>Active Regions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Section -->
+  <section class="section container section-bg fade-in" style="padding-top: 100px; padding-bottom: 100px;">
+    <div style="text-align: center; margin-bottom: 50px;">
+      <h2>Our Core Activities</h2>
+      <p>Explore the diverse initiatives driven by our passionate team.</p>
+    </div>
+    <div class="grid grid-3">
+      <!-- Activity 1 -->
+      <div class="activity-card fade-in">
+        <img src="home/activities/activity_1/Hait_Manthan_pics/Hait_Manthan_pic_1.jpeg" alt="Animal Rescue" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="activity-content">
+          <h3>Animal Rescue & Care</h3>
+          <p>We actively rescue, feed, and provide medical care to stray animals in need, fostering a compassionate community.</p>
+        </div>
+      </div>
+      <!-- Activity 2 -->
+      <div class="activity-card fade-in delay-100">
+        <img src="home/activities/activity_2/one follow = one tree initative pic/one follow = one tree initiative pic 1.jpeg" alt="Tree Plantation" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="activity-content">
+          <h3>Tree Plantation Drives</h3>
+          <p>Through campaigns like 'One Follow = One Tree', we contribute to environmental sustainability and greener campuses.</p>
+        </div>
+      </div>
+      <!-- Activity 3 -->
+      <div class="activity-card fade-in delay-200">
+        <img src="home/activities/activity_3/Collaboration with Signature Global pics and videos/pics_3.jpeg" alt="Social Awareness" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="activity-content">
+          <h3>Social Awareness Campaigns</h3>
+          <p>We spread awareness about environmental conservation and social responsibilities through interactive events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Showcase -->
+  <section class="section container video-showcase fade-in">
+    <h2>See Our Work in Action</h2>
+    <p>Watch these moments of compassion, action, and positive change.</p>
+    <div class="video-container" style="margin-top: 40px;">
+      <video autoplay muted loop playsinline poster="home/hero/website_home_pic.jpeg">
+        <source src="home/video_showcase/video_showcase_videos/video_1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <!-- Collaborations Preview -->
+  <section class="section container fade-in" style="text-align: center;">
+    <h2>Our Collaborations</h2>
+    <p>We proudly collaborate with multiple student organizations and communities to expand our impact.</p>
+    <div class="collab-logos">
+      <div class="collab-logo" data-desc="Gameverse hosts top-tier eSports tournaments for gamers who live for the thrill of the win. We provide a structured, fair environment for players to transition from casual gaming to competitive esports and to elevate the mobile gaming experience for everyone." style="background:transparent;"><img src="home/collaboration_preview/Gameverse_logo.jpeg" alt="Gameverse"></div>
+      <div class="collab-logo" data-desc="Introducing Nightcode Studio - where idea turn into real projects and innovation meets execution. We are here to support, build, and elevate student projects to the next level. This is not just a team, it's community of creators, coders, and innovators." style="background:transparent;"><img src="home/collaboration_preview/Nightcode_Studio_logo.jpeg" alt="Nightcode Studio"></div>
+      <div class="collab-logo" data-desc="Mind Mining is a psychology-driven one-stop platform offering accessible counselling, school-based child assessments, and mental health awareness sessions, while also supporting organizations with psychology-based hiring and workplace wellness solutions." style="background:transparent;"><img src="home/collaboration_preview/Mind_Mining_logo.jpeg" alt="Mind Mining"></div>
+      <div class="collab-logo" data-desc="IndGenius Haryana is a student-driven platform where young people in Haryana learn, connect, lead, and grow through events, internships, and community activities." style="background:transparent;"><img src="home/collaboration_preview/INDGenius_logo.jpeg" alt="Indgenius"></div>
+      <div class="collab-logo" data-desc="Rashtra Pratham (Nation First) is a slogan and campaign theme that stresses putting the interests of the country above personal, political, or ideological preferences, urging every citizen to prioritize India's security, unity, and development." style="background:transparent;"><img src="home/collaboration_preview/Rastra_Pratham_logo.jpeg" alt="Rashtra Pratham"></div>
+    </div>
+  </section>
+
+  <!-- Collab Modal -->
+  <div id="collab-modal">
+    <div class="collab-modal-content">
+      <span class="collab-modal-close">&times;</span>
+      <h3 id="collab-modal-title" style="margin-bottom: 15px;"></h3>
+      <p id="collab-modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <section class="cta-section fade-in">
+    <h2>Join the Movement</h2>
+    <p style="color:var(--white); margin-bottom:40px; font-size: 20px;">Be a part of something bigger. Help us create a positive change today.</p>
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+      <a href="signup.html" class="btn">Register on Platform</a>
+      <a href="https://form.typeform.com/to/i11MWHJS" target="_blank" class="btn" style="background:#fff; color:var(--primary);">Official Joining Form</a>
+      <a href="https://form.typeform.com/to/L3hXI6jI" target="_blank" class="btn" style="background:var(--text-dark); color:white;">Submit Feedback</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid grid-3">
+      <div>
+        <h3>Amigreen Club</h3>
+        <p>An animal and social welfare club working towards a greener, kinder, and sustainable future.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul style="list-style: none; padding:0; display:flex; flex-direction:column; gap:10px;">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="donation.html">Donate</a></li>
+      <li><a href="donation.html">Donate</a></li>
+          <li><a href="notifications.html">Notifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact Info</h3>
+        <p>Amity University</p>
+        <p>Email: contact@amigreen.org</p>
+        <div style="margin-top:20px; display:flex; gap:15px;">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Amigreen Club. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const collabModal = document.getElementById('collab-modal');
+    const modalTitle = document.getElementById('collab-modal-title');
+    const modalDesc = document.getElementById('collab-modal-desc');
+    const closeCollabModal = document.querySelector('.collab-modal-close');
+
+    document.querySelectorAll('.collab-logo').forEach(logo => {
+      logo.addEventListener('click', () => {
+        modalTitle.innerText = logo.querySelector('img').alt;
+        modalDesc.innerText = logo.getAttribute('data-desc');
+        collabModal.classList.add('active');
+      });
+    });
+
+    closeCollabModal.addEventListener('click', () => {
+      collabModal.classList.remove('active');
+    });
+
+    collabModal.addEventListener('click', (e) => {
+      if (e.target === collabModal) {
+        collabModal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

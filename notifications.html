@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .page-header { background-color: var(--primary); color: var(--white); padding: 150px 20px 80px; text-align: center; }
+    .notification-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .notif-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--primary);
+      transition: var(--transition-smooth);
+    }
+    .notif-card:hover { transform: translateX(5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+    .notif-card.new { border-left-color: var(--secondary); background: #fafffb; }
+    .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .notif-title { font-size: 20px; color: var(--text-dark); margin: 0; }
+    .notif-date { font-size: 14px; color: var(--text-light); }
+    .badge { background: var(--secondary); color: var(--white); padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-left:10px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="notifications.html" style="font-weight:700;">Notifications</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <div class="container fade-in">
+      <h1>Announcements & Updates</h1>
+    </div>
+  </header>
+
+  <section class="section container">
+    <div class="notification-list">
+      
+      <!-- Notification Item -->
+      <div class="notif-card new fade-in delay-100">
+        <div class="notif-header">
+          <h3 class="notif-title">Convocation Duty 2026 Volunteers Needed <span class="badge">New</span></h3>
+          <span class="notif-date">March 30, 2026</span>
+        </div>
+        <p>We are looking for dedicated volunteers to assist with the upcoming Convocation 2026 logistics and guidance. Join us to ensure a smooth and memorable event.</p>
+        <a href="#" style="font-weight:600;">Sign up for duty &rarr;</a>
+      </div>
+
+      <!-- Notification Item -->
+      <div class="notif-card fade-in delay-200">
+        <div class="notif-header">
+          <h3 class="notif-title">Core Team Selections Extended</h3>
+          <span class="notif-date">March 15, 2026</span>
+        </div>
+        <p>The deadline to apply for the Amigreen Core Team (Marketing, Media, Events) has been extended by one week. Don't miss this opportunity to lead impact!</p>
+      </div>
+
+      <!-- Notification Item -->
+      <div class="notif-card fade-in delay-300">
+        <div class="notif-header">
+          <h3 class="notif-title">Emergency Rescue Squad Active</h3>
+          <span class="notif-date">Feb 28, 2026</span>
+        </div>
+        <p>Due to the recent cold wave, our Animal Rescue Squad is operational 24/7. Call our helpline immediately if you spot any stray in distress.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+Create an About Preview section for the homepage.
+
+Layout:
+- Two-column layout
+  Left: Image (about.jpg)
+  Right: Text
+
+Content:
+- Title: "About Amigreen"
+- Description:
+  Amigreen Club is an animal and environmental welfare organization dedicated to creating a positive impact on society. We focus on animal care, environmental sustainability, and community engagement.
+
+- Short paragraph (2–3 lines max)
+
+Button:
+- "Learn More"
+
+Design:
+- Clean spacing
+- Minimal text
+- Professional layout
+
+Animation:
+- Fade-in from left and right

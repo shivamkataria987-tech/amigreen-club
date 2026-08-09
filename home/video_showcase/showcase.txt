@@ -1,0 +1,21 @@
+Create a video showcase section.
+
+Title:
+"See Our Work in Action"
+
+Content:
+- Display video (showcase.mp4)
+- Center aligned layout
+
+Design:
+- Large video player or embedded section
+- Rounded corners
+
+Purpose:
+- Show real activities and impact of the club
+
+Animation:
+- Fade-in on scroll
+
+Style:
+- Clean, minimal, cinematic feel

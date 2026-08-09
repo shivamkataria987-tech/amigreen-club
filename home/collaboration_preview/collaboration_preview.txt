@@ -1,0 +1,27 @@
+Create a collaboration preview section showing partner clubs.
+
+Layout:
+- Grid or horizontal layout of logos (from logos folder)
+
+Content:
+- Title: "Our Collaborations"
+- Short text:
+  We proudly collaborate with multiple student organizations and communities to expand our impact.
+
+Features:
+- Show logos of:
+  Gameverse
+  Nightcode Studio
+  Folk Vrindavan
+  Indigenous
+
+Interaction:
+- Hover effect on logos
+- Clickable logos (optional preview)
+
+Design:
+- Clean minimal layout
+- Equal spacing between logos
+
+Animation:
+- Fade-in or slight zoom on hover

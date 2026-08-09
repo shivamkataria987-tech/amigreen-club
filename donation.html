@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: var(--bg-color); }
+    .donate-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 150px 20px 80px;
+    }
+    .donate-card {
+      background: var(--white);
+      padding: 50px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      max-width: 600px;
+      text-align: center;
+    }
+    .qr-placeholder {
+      width: 250px;
+      height: 250px;
+      background: #f0f0f0;
+      margin: 30px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid var(--primary);
+      border-radius: 8px;
+    }
+    .qr-placeholder img {
+      max-width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .donate-card p {
+      color: var(--text-light);
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="donation.html" style="font-weight:700;">Donate</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html" class="btn">Login/Signup</a></li>
+    </ul>
+  </nav>
+
+  <div class="donate-container">
+    <div class="donate-card fade-in">
+      <h2>Every Rupee Counts</h2>
+      <p style="margin-bottom: 15px; font-weight: 500;">Support Our Animal Welfare Efforts.</p>
+      <p style="font-size: 16px;">Your small donation can save a life. Your contribution, however small, directly funds our <strong>'Pyaar ki Roti, Paani ka Pyala'</strong> initiative, ensuring stray animals receive daily food and water. Join us in making a tangible difference in their lives.</p>
+      
+      <div class="qr-placeholder" style="border: none; background: transparent; margin: 40px auto; width: 300px; height: auto;">
+        <!-- The actual QR code image from the donation folder -->
+        <img src="donation/donation.jpeg" alt="Amigreen Donation QR Code" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+      </div>
+      
+      <p style="font-weight:bold; color:var(--primary); font-size: 18px;">Kindly donate as per your choice</p>
+      <p style="font-size: 14px; color: var(--text-light); margin-top: -10px;">1 Rupee to 100 or only 100 rupees. Every life deserves - Because every life matters.</p>
+      
+      <a href="contact.html" class="btn" style="margin-top:20px;">Contact Us for Details</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

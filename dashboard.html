@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: var(--bg-color); }
+    .dashboard-header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 120px 20px 60px;
+    }
+    .profile-info h1 { margin-bottom: 5px; color: var(--white); }
+    .profile-info p { color: var(--accent); margin-bottom: 0; }
+    
+    .dashboard-content { margin-top: -30px; }
+    .card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+    .card h2 { color: var(--primary); border-bottom: 2px solid var(--bg-color); padding-bottom: 15px; margin-bottom: 25px; }
+    
+    .certificate-card {
+      text-align: center;
+      background: var(--bg-color);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      border: 1px solid #ddd;
+    }
+    .certificate-card canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .events-list { list-style: none; }
+    .events-list li {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .events-list li:last-child { border-bottom: none; }
+    .event-badge {
+      background: var(--secondary);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <div class="hamburger" id="hamburger" style="color:var(--white);">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="donation.html">Donate</a></li>
+      <li><a href="#" id="logoutBtn" style="color:#ffcc00;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <header class="dashboard-header">
+    <div class="container profile-info fade-in">
+      <h1 id="user-name">Welcome, Volunteer</h1>
+      <p id="user-email">volunteer@example.com</p>
+    </div>
+  </header>
+
+  <section class="container dashboard-content">
+    <div class="grid grid-2">
+      <!-- Certificates Section -->
+      <div class="card fade-in delay-100">
+        <h2>Your Certificates</h2>
+        <div class="certificate-card">
+          <h3>Joining Certificate</h3>
+          <p style="font-size:14px; color:var(--text-light);">Generated automatically upon signup</p>
+          
+          <!-- Hidden image to load before drawing to canvas -->
+          <img id="certTemplate" src="certificates/joining-certificate/joining_certificate.png" style="display:none;">
+          
+          <canvas id="certCanvas" width="1024" height="1536" style="width:100%; max-width: 450px; height: auto; border: 1px solid #ccc;"></canvas>
+          <button id="downloadBtn" class="btn btn-outline" style="margin-top: 20px;">Download Certificate</button>
+        </div>
+      </div>
+
+      <!-- Events Participated Section -->
+      <div class="card fade-in delay-200">
+        <h2>Events Participated</h2>
+        <ul class="events-list">
+          <li>
+            <div>
+              <h4 style="margin-bottom:5px;">Animal Rescue & Feeding Drive</h4>
+              <p style="font-size:14px; margin-bottom:0;">March 15, 2026</p>
+            </div>
+            <button class="btn btn-outline gen-event-cert" data-event="Animal Rescue &amp; Feeding Drive" style="padding: 8px 15px; font-size: 14px;">Get Certificate</button>
+          </li>
+          <li>
+            <div>
+              <h4 style="margin-bottom:5px;">Tree Plantation - One Follow = One Tree</h4>
+              <p style="font-size:14px; margin-bottom:0;">February 20, 2026</p>
+            </div>
+            <button class="btn btn-outline gen-event-cert" data-event="Tree Plantation" style="padding: 8px 15px; font-size: 14px;">Get Certificate</button>
+          </li>
+        </ul>
+        
+        <!-- Generated Event Certificate Container -->
+        <div id="eventCertContainer" class="certificate-card" style="display: none; margin-top: 30px;">
+          <h3 id="eventCertTitle">Event Certificate</h3>
+          <p style="font-size:14px; color:var(--text-light);">Generated for your participation</p>
+          <img id="eventCertTemplate" src="certificates/event-certificate/event_certificate.PNG" style="display:none;">
+          <canvas id="eventCertCanvas" width="826" height="1090" style="width:100%; max-width: 450px; height: auto; border: 1px solid #ccc;"></canvas>
+          <button id="downloadEventBtn" class="btn" style="margin-top: 20px;">Download Event Certificate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load user info
+      const userStr = localStorage.getItem('amigreen_user');
+      let userName = "Valued Volunteer";
+      let userEmail = "volunteer@example.com";
+      
+      if (userStr) {
+        const user = JSON.parse(userStr);
+        userName = user.name || userName;
+        userEmail = user.email || userEmail;
+      }
+      
+      document.getElementById('user-name').innerText = "Welcome, " + userName;
+      document.getElementById('user-email').innerText = userEmail;
+      
+      // Certificate Canvas Logic
+      const canvas = document.getElementById('certCanvas');
+      const ctx = canvas.getContext('2d');
+      const template = document.getElementById('certTemplate');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      function drawCertificate() {
+        // Draw the template
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(template, 0, 0, canvas.width, canvas.height);
+        
+        // Patch over 'Your Name' using an empty area of the certificate background.
+        // We grab a vertical strip of clean paper texture from the left margin (X=130)
+        // and stretch it horizontally over the exact Y-bounds where 'Your Name' resides (Y=650 to 810)
+        // This avoids touching 'This is to certify that' (ends at Y=645) and 'has successfully joined...' (starts at Y=820)
+        ctx.drawImage(canvas, 130, 650, 80, 160, 200, 650, 624, 160);
+        
+        // Setup text style
+        ctx.font = 'italic bold 70px "Georgia", serif';
+        ctx.fillStyle = '#0B4A22';
+        ctx.textAlign = 'center';
+        
+        // Draw the user name exactly at the baseline of the old placeholder (Y=740)
+        ctx.fillText(userName, canvas.width / 2, 740);
+      }
+
+      if (template.complete) {
+        drawCertificate();
+      } else {
+        template.onload = drawCertificate;
+      }
+
+      // Handle Download
+      downloadBtn.addEventListener('click', () => {
+        try {
+          const url = canvas.toDataURL("image/png");
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Amigreen_Joining_Certificate_${userName.replace(/\s+/g, '_')}.png`;
+          a.click();
+        } catch (error) {
+          alert('Security Error: Browsers block downloading custom canvases directly from offline files (file://). Please open this website using a Live Server or host it online to enable certificate downloads!');
+        }
+      });
+      
+      // Event Certificate Canvas Logic
+      const eventCanvas = document.getElementById('eventCertCanvas');
+      const eventCtx = eventCanvas ? eventCanvas.getContext('2d') : null;
+      const eventTemplate = document.getElementById('eventCertTemplate');
+      const eventContainer = document.getElementById('eventCertContainer');
+      const eventTitle = document.getElementById('eventCertTitle');
+      const downloadEventBtn = document.getElementById('downloadEventBtn');
+      let currentEventName = "";
+
+      document.querySelectorAll('.gen-event-cert').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          currentEventName = e.target.getAttribute('data-event');
+          eventTitle.innerText = "Certificate for: " + currentEventName;
+          eventContainer.style.display = 'block';
+          
+          if (eventTemplate.complete) {
+            drawEventCertificate();
+          } else {
+            eventTemplate.onload = drawEventCertificate;
+          }
+          
+          eventContainer.scrollIntoView({behavior: 'smooth'});
+        });
+      });
+
+      function drawEventCertificate() {
+        if (!eventCtx) return;
+        eventCtx.clearRect(0, 0, eventCanvas.width, eventCanvas.height);
+        eventCtx.drawImage(eventTemplate, 0, 0, eventCanvas.width, eventCanvas.height);
+        
+        // --- 100% Flawless Horizontal Texture Wipe (Grid Verified) ---
+        // We stretch horizontally natively from the blank left margin (X=110) which avoids any CORS pixels/striping.
+        
+        // Patch 1: Erase 'Your Name' placeholder strictly between the exact boundaries.
+        // Area: Y = 540 to 617 (Safely below 'This is to certify that', 
+        // and strictly avoiding the 'P' in 'Participated in').
+        eventCtx.drawImage(eventCanvas, 110, 540, 20, 77, 140, 540, 546, 77); 
+        
+        // Patch 2: Erase 'Event Name' placeholder strictly between the exact boundaries.
+        // Area: Y = 660 to 715 (Safely below 'Participated in' which ends at Y=652, 
+        // and safely above the gold divider line which starts at Y=720).
+        eventCtx.drawImage(eventCanvas, 110, 660, 20, 55, 140, 660, 546, 55);
+        
+        eventCtx.textAlign = 'center';
+        
+        // Draw the user name exactly at the true baseline Y=590 (Lifted higher)
+        eventCtx.font = 'italic bold 55px "Georgia", serif'; 
+        eventCtx.fillStyle = '#0B4A22';
+        eventCtx.fillText(userName, eventCanvas.width / 2, 590);
+        
+        // Auto-sizing logic for Event Name
+        let eventFontSize = 44;
+        eventCtx.font = `bold ${eventFontSize}px "Georgia", serif`;
+        let textWidth = eventCtx.measureText(currentEventName).width;
+        
+        // Shrink the font proportionally if the event name is too long to fit beautifully
+        while (textWidth > 600 && eventFontSize > 20) {
+            eventFontSize -= 2;
+            eventCtx.font = `bold ${eventFontSize}px "Georgia", serif`;
+            textWidth = eventCtx.measureText(currentEventName).width;
+        }
+        
+        // Draw the automatically sized event name precisely at Y=700
+        eventCtx.fillText(currentEventName, eventCanvas.width / 2, 700);
+      }
+
+      if (downloadEventBtn) {
+        downloadEventBtn.addEventListener('click', () => {
+          try {
+            const url = eventCanvas.toDataURL("image/png");
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Amigreen_Event_Certificate_${currentEventName.replace(/\s+/g, '_')}.png`;
+            a.click();
+          } catch (error) {
+            alert('Security Error: Live Server required for downloads!');
+          }
+        });
+      }
+      
+      // Handle Logout
+      document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('amigreen_user');
+        window.location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Page Header */
+    .page-header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 150px 20px 80px;
+      text-align: center;
+    }
+    .page-header h1 {
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    /* Vision / Mission Cards */
+    .mission-vision {
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+    }
+    .mv-card {
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* Leadership Message */
+    .message-section {
+      background-color: var(--bg-color);
+    }
+    .message-card {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    @media (max-width: 768px) {
+      .message-card { grid-template-columns: 1fr; }
+    }
+    .message-img img {
+      width: 100%;
+      border-radius: var(--border-radius);
+      object-fit: cover;
+    }
+    .message-content h3 {
+      color: var(--secondary);
+      margin-bottom: 5px;
+    }
+    .message-content h4 {
+      color: var(--text-dark);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .message-content blockquote {
+      font-style: italic;
+      color: var(--text-light);
+      border-left: 4px solid var(--primary);
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Team Section */
+    .team-card {
+      text-align: center;
+      background: var(--bg-color);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      transition: var(--transition-smooth);
+    }
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .team-img {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--white);
+    }
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .core-team-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .core-team-list li {
+      background: var(--bg-color);
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+    .core-team-list li:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .core-team-list li.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .team-details {
+      display: none;
+      font-size: 14px;
+      margin-top: 10px;
+      font-weight: normal;
+      color: #fff;
+    }
+    .core-team-list li.active .team-details {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <div class="hamburger" id="hamburger" style="color:var(--white);">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="donation.html">Donate</a></li>
+      <li><a href="notifications.html">Notifications</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn" style="color:var(--primary); background:var(--white);">Login / Signup</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container fade-in">
+      <h1>About Amigreen Club</h1>
+      <p style="color:var(--accent); font-size:18px;">Empowering Youth for a Sustainable and Compassionate Future</p>
+    </div>
+  </header>
+
+  <!-- Vision / Mission -->
+  <section class="container mission-vision grid grid-2 fade-in">
+    <div class="mv-card">
+      <h2 style="color: var(--secondary);">Our Mission</h2>
+      <p>To rescue, heal, and foster compassion for animals while actively promoting environmental sustainability through afforestation, waste management, and social awareness campaigns across communities.</p>
+    </div>
+    <div class="mv-card">
+      <h2 style="color: var(--secondary);">Our Vision</h2>
+      <p>A thriving, harmonious world where every individual recognizes their profound connection to nature and acts responsibly towards all living beings, building a legacy of hope for generations to come.</p>
+    </div>
+  </section>
+
+  <!-- Leadership Messages -->
+  <section class="section message-section fade-in" style="margin-top:80px;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <h2>Words from the Leadership</h2>
+      </div>
+
+      <!-- Founder -->
+      <div class="message-card fade-in delay-100">
+        <div class="message-img">
+           <img src="team/leadership board/Faculty/vivek_balyan.jpeg" alt="Dr. Vivek Balyan" onerror="this.src='home/about_preview/preview_pics/preview_pics_1.jpeg'">
+        </div>
+        <div class="message-content">
+          <h3>Dr. Vivek Balyan</h3>
+          <h4>Founder, Amigreen</h4>
+          <blockquote>"AMIGREEN reflects the true spirit of responsibility towards nature and animals..."</blockquote>
+          <p>When I founded AMIGREEN, the vision was simple yet profound: to create a community where compassion for animals and reverence for nature are not just values, but a way of life. Today, seeing our organization grow to over 1100 members across multiple states fills me with immense pride and hope.</p>
+          <p>Let us remember: Every action we take for nature and animals today shapes the world we leave for tomorrow. Together, we are building a legacy of compassion and sustainability.</p>
+        </div>
+      </div>
+
+      <!-- President -->
+      <div class="message-card fade-in delay-200">
+        <div class="message-img">
+           <img src="team/leadership board/President/utkarsh_pic.jpeg" alt="Utkarsh Tiwari" onerror="this.src='home/about_preview/preview_pics/preview_pics_1.jpeg'">
+        </div>
+        <div class="message-content">
+          <h3>Mr. Utkarsh Tiwari</h3>
+          <h4>President, Amigreen</h4>
+          <p>My journey as President of AMIGREEN has been a journey of action, impact, and teamwork. Leading this incredible organization has shown me the power of collective dedication towards a cause greater than ourselves.</p>
+          <p>From our humble beginnings to reaching over 1100+ members across four states, every milestone has been a testament to the passion and commitment of our team. What truly inspires me is watching our volunteers transform from students into environmental stewards and animal welfare advocates.</p>
+          <div style="display:flex; justify-content:space-between; margin-top:20px; font-weight:bold; color:var(--primary);">
+            <span>1100+ Members</span>
+            <span>15+ Dept. Collabs</span>
+            <span>500+ Trees</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="section container fade-in" style="padding-top:100px;">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <h2>Leadership Team</h2>
+      <p>The visionaries guiding our mission forward.</p>
+    </div>
+    
+    <div class="grid grid-4">
+      <div class="team-card fade-in">
+        <div class="team-img">
+          <img src="team/leadership board/President/utkarsh_pic.jpeg" alt="Utkarsh Tiwari" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        </div>
+        <h3>Utkarsh Tiwari</h3>
+        <p style="color:var(--primary); font-weight:600;">President</p>
+      </div>
+      <div class="team-card fade-in delay-100">
+        <div class="team-img">
+          <img src="team/leadership board/Faculty/vivek_balyan.jpeg" alt="Vivek Balyan" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        </div>
+        <h3>Vivek Balyan</h3>
+        <p style="color:var(--primary); font-weight:600;">Faculty Coordinator</p>
+      </div>
+      <div class="team-card fade-in delay-200">
+        <div class="team-img">
+          <img src="team/leadership board/Secretary/Himanshi-sharma_pic.jpeg" alt="Himanshi Sharma" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        </div>
+        <h3>Himanshi Sharma</h3>
+        <p style="color:var(--primary); font-weight:600;">Secretary</p>
+      </div>
+      <div class="team-card fade-in delay-300">
+        <div class="team-img">
+          <img src="team/leadership board/Marketing and Management Leader/shivam_pic.jpeg" alt="Shivam Kataria" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        </div>
+        <h3>Shivam Kataria</h3>
+        <p style="color:var(--primary); font-weight:600;">Marketing & Managing Director</p>
+      </div>
+    </div>
+
+    <!-- Core Team -->
+    <div class="fade-in" style="margin-top:80px; text-align:center;">
+      <h2>Core Team</h2>
+      <p>The dedicated members executing our vision on the ground.</p>
+      <ul class="core-team-list">
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Amity Departmental Affairs</span>
+          <div class="team-details">Leader: Ishu Yadav<br>Co-Leader: Nikhil Yadav</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Animal Rescue Squad</span>
+          <div class="team-details">Leader: Himanshi Sharma<br>Co-Leader: Manjeet Nandal</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Cultural Team</span>
+          <div class="team-details">Leader: Harshita<br>Co-Leader: Subhi</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">District Coordination (Gurugram)</span>
+          <div class="team-details">Leader: Ayush Yadav<br>Co-Leader: Lakshit Yadav</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Event Team</span>
+          <div class="team-details">Leader: Ishant Kadyan<br>Co-Leader: Bhawana</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Marketing Team</span>
+          <div class="team-details">Leader: Shivam Kataria<br>Co-Leader: Yashika saini</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Media Team</span>
+          <div class="team-details">Leader: Harsh Jangra<br>Co-Leader: Mayank Jangra</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Paryavaran Mitr</span>
+          <div class="team-details">Leader: Vishal Soni<br>Co-Leader: Satyam</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Sponsor Team</span>
+          <div class="team-details">Leader: Divya<br>Co-Leader: Shagun</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">State Haryana Coordination</span>
+          <div class="team-details">Leader: Khushi Yadav</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">State Punjab Coordination</span>
+          <div class="team-details">Leader: Abhinav Ahuja</div>
+        </li>
+        <li onclick="this.classList.toggle('active')">
+          <span class="team-name">Technical Team</span>
+          <div class="team-details">Leader: Tanishq Choudhary<br>Co-Leader: Nikhil Singh</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid grid-3">
+      <div style="text-align:left;">
+        <h3 style="color:white;">Amigreen Club</h3>
+        <p style="color:var(--accent);">An animal and social welfare club working towards a greener, kinder, and sustainable future.</p>
+      </div>
+      <div style="text-align:left;">
+        <h3 style="color:white;">Quick Links</h3>
+        <ul style="list-style: none; padding:0; display:flex; flex-direction:column; gap:10px;">
+          <li><a href="about.html" style="color:var(--accent);">About Us</a></li>
+          <li><a href="events.html" style="color:var(--accent);">Events</a></li>
+          <li><a href="gallery.html" style="color:var(--accent);">Gallery</a></li>
+          <li><a href="donation.html" style="color:var(--accent);">Donate</a></li>
+          <li><a href="notifications.html" style="color:var(--accent);">Notifications</a></li>
+        </ul>
+      </div>
+      <div style="text-align:left;">
+        <h3 style="color:white;">Contact Info</h3>
+        <p style="color:var(--accent);">Amity University</p>
+        <p style="color:var(--accent);">Email: contact@amigreen.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom" style="text-align:center;">
+      &copy; 2026 Amigreen Club. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

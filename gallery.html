@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Page Header */
+    .page-header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 150px 20px 80px;
+      text-align: center;
+    }
+    
+    /* Gallery Filter */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px 0;
+    }
+    .filter-btn {
+      padding: 10px 25px;
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    
+    /* Masonry / Grid Layout */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      grid-auto-flow: dense;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: block; /* For filtering */
+    }
+    
+    /* Hover effect */
+    .gallery-item img, .gallery-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+      min-height: 250px;
+    }
+    .gallery-item:hover img, .gallery-item:hover video {
+      transform: scale(1.05);
+    }
+    
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(27, 94, 32, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+    .overlay-icon {
+      color: var(--white);
+      font-size: 40px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    
+    /* Modal / Lightbox Enhancement */
+    #media-modal {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    #media-modal.active { display: flex; }
+    
+    #modal-content {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: var(--border-radius);
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    }
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: var(--white);
+      font-size: 40px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <div class="hamburger" id="hamburger" style="color:var(--white);">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="donation.html">Donate</a></li>
+      <li><a href="notifications.html">Notifications</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn" style="color:var(--primary); background:var(--white);">Login / Signup</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container fade-in">
+      <h1>Our Gallery</h1>
+      <p style="color:var(--accent); font-size:18px;">A glimpse of our work and impact</p>
+    </div>
+  </header>
+
+  <section class="section container">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs fade-in">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="animal-welfare">Animal Welfare</button>
+      <button class="filter-btn" data-filter="social-work">Social Work</button>
+      <button class="filter-btn" data-filter="videos">Videos</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _1.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _10.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _11.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _12.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _13.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _14.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _15.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _16.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _17.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _18.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _19.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _2.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _20.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _21.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _22.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _23.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _24.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _25.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _26.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _27.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _3.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _4.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _5.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _6.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _7.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _8.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="animal-welfare">
+        <img src="gallery/Images/Animal_work/Gallery_images/Gallery_pics _9.jpeg" alt="Animal_work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/1.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/10.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/11.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/2.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/3.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/4.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/5.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/6.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/7.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/8.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="events">
+        <img src="gallery/Images/Events/Gallery_events_pics/9.jpeg" alt="Events Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic1.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic10.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic11.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic116.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic12.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic13.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic14.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic15.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic2.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic3.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic4.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic5.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in " data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic6.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic7.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic8.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-300" data-category="social-work">
+        <img src="gallery/Images/Social-work/Gallery_Social_work/Gallery_social_work_pic9.jpeg" alt="Social-work Activity" onerror="this.src='home/hero/website_home_pic.jpeg'">
+        <div class="overlay"><span class="overlay-icon">&#128269;</span></div>
+      </div>
+      <!-- Videos -->
+      <div class="gallery-item fade-in" data-category="videos" data-type="video" data-src="gallery/Videos/video_rescue/rescue_video_1.mp4">
+        <video muted loop autoplay playsinline>
+          <source src="gallery/Videos/video_rescue/rescue_video_1.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"><span class="overlay-icon">▶</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-100" data-category="videos" data-type="video" data-src="gallery/Videos/video_rescue/rescue_video_2.mp4">
+        <video muted loop autoplay playsinline>
+          <source src="gallery/Videos/video_rescue/rescue_video_2.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"><span class="overlay-icon">▶</span></div>
+      </div>
+      <div class="gallery-item fade-in delay-200" data-category="videos" data-type="video" data-src="gallery/Videos/Event_video/Event_rescue_1.mp4">
+        <video muted loop autoplay playsinline>
+          <source src="gallery/Videos/Event_video/Event_rescue_1.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"><span class="overlay-icon">▶</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Media Modal (Lightbox) -->
+  <div id="media-modal">
+    <span class="close-modal">&times;</span>
+    <div id="modal-container"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid grid-3">
+      <div style="text-align:left;">
+        <h3 style="color:white;">Amigreen Club</h3>
+        <p style="color:var(--accent);">An animal and social welfare club working towards a greener, kinder, and sustainable future.</p>
+      </div>
+      <div style="text-align:left;">
+        <h3 style="color:white;">Quick Links</h3>
+        <ul style="list-style: none; padding:0; display:flex; flex-direction:column; gap:10px;">
+          <li><a href="about.html" style="color:var(--accent);">About Us</a></li>
+          <li><a href="events.html" style="color:var(--accent);">Events</a></li>
+          <li><a href="gallery.html" style="color:var(--accent);">Gallery</a></li>
+          <li><a href="donation.html" style="color:var(--accent);">Donate</a></li>
+          <li><a href="notifications.html" style="color:var(--accent);">Notifications</a></li>
+        </ul>
+      </div>
+      <div style="text-align:left;">
+        <h3 style="color:white;">Contact Info</h3>
+        <p style="color:var(--accent);">Amity University</p>
+        <p style="color:var(--accent);">Email: contact@amigreen.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom" style="text-align:center;">
+      &copy; 2026 Amigreen Club. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Gallery Filter Logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Active state
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'block';
+            setTimeout(() => item.style.opacity = '1', 50);
+          } else {
+            item.style.opacity = '0';
+            setTimeout(() => item.style.display = 'none', 300);
+          }
+        });
+      });
+    });
+
+    // Custom Modal Logic for both Images and Videos
+    const modal = document.getElementById('media-modal');
+    const modalContainer = document.getElementById('modal-container');
+    const closeBtn = document.querySelector('.close-modal');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        modalContainer.innerHTML = ''; // Clear previous
+        
+        if (item.getAttribute('data-type') === 'video') {
+          const videoSrc = item.getAttribute('data-src');
+          const video = document.createElement('video');
+          video.src = videoSrc;
+          video.controls = true;
+          video.autoplay = true;
+          video.style.maxWidth = '90vw';
+          video.style.maxHeight = '80vh';
+          modalContainer.appendChild(video);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.querySelector('img').src;
+          img.style.maxWidth = '90vw';
+          img.style.maxHeight = '80vh';
+          img.style.borderRadius = '8px';
+          modalContainer.appendChild(img);
+        }
+        
+        modal.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+      modalContainer.innerHTML = '';
+    });
+    
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) {
+        modal.classList.remove('active');
+        modalContainer.innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+Create a notification and updates system for the Amigreen Club website.
+
+This section should display all important updates, announcements, and event-related notifications.
+
+Features:
+
+1. Notification List:
+- Display notifications in a vertical list or card layout
+- Each notification should include:
+  - Title
+  - Short description
+  - Date
+  - Optional icon or image
+
+2. Types of Notifications:
+- Event announcements (e.g., Tree Plantation Drive)
+- General updates (e.g., New initiatives launched)
+- Certificate updates (e.g., Certificates available for download)
+- Club announcements
+
+3. UI Design:
+- Clean and modern design
+- Use card-based layout
+- Highlight recent notifications (latest on top)
+- Use subtle icons (bell, event, update)
+
+4. Interaction:
+- Clicking a notification opens full details
+- Optional "Read More" button
+
+5. Badge System:
+- Show "New" tag for recent notifications
+
+6. Placement:
+- Accessible from navbar as "Notifications"
+- Also show preview (2–3 latest updates) on homepage
+
+7. Style:
+- Green eco-friendly theme
+- Minimal and professional look
+
+Note:
+This is UI only. Backend logic (real-time updates, database) will be implemented later.

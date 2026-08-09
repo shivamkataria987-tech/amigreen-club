@@ -1,0 +1,22 @@
+Create a sticky navigation bar.
+
+Items:
+- Home
+- About
+- Events
+- Gallery
+- Notifications
+- Contact
+- Login / Signup
+
+Features:
+- Logo on left
+- Menu on right
+- Sticky on scroll
+
+Design:
+- Transparent on top
+- Solid background on scroll
+
+Style:
+- Clean and modern

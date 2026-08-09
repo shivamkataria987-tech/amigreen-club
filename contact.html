@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Amigreen Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .page-header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 150px 20px 80px;
+      text-align: center;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: -40px;
+      z-index: 10;
+      position: relative;
+    }
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    .contact-info, .contact-form-box {
+      background: var(--white);
+      padding: 50px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    .contact-info h3 { color: var(--secondary); margin-bottom: 25px; }
+    .contact-info p { margin-bottom: 15px; font-weight: 500; }
+    .social-links { margin-top: 30px; display: flex; gap: 15px; }
+    .social-links a {
+      padding: 10px 20px;
+      background: var(--bg-color);
+      border-radius: var(--border-radius);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .social-links a:hover { background: var(--secondary); color: var(--white); }
+    
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar" style="background-color: var(--primary);">
+    <a href="index.html" class="logo" style="color:var(--white);">Amigreen</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="donation.html">Donate</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <div class="container fade-in">
+      <h1>Get in Touch</h1>
+      <p style="color:var(--accent); font-size:18px;">We'd love to hear from you. Reach out for collaborations, queries, or volunteering.</p>
+    </div>
+  </header>
+
+  <section class="section container contact-grid">
+    <div class="contact-form-box fade-in delay-100">
+      <form onsubmit="event.preventDefault(); alert('Message Sent Successfully!');">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Your Message" required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+    <div class="contact-info fade-in delay-200">
+      <h3>Club Information</h3>
+      <p>📍 Location: Amity University</p>
+      <p>✉️ Email: hello@amigreen.org</p>
+      <p>📞 Phone: +91 99999 00000</p>
+      
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      
+      <div style="margin-top: 40px;">
+        <h3 style="color:var(--secondary); margin-bottom: 20px;">Quick Forms</h3>
+        <div style="display:flex; gap:15px; flex-wrap:wrap;">
+            <a href="https://form.typeform.com/to/i11MWHJS" target="_blank" class="btn" style="padding: 10px 20px; font-size: 14px;">Joining Form</a>
+            <a href="https://form.typeform.com/to/L3hXI6jI" target="_blank" class="btn" style="padding: 10px 20px; font-size: 14px; background:var(--bg-color); color:var(--primary);">Feedback Form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

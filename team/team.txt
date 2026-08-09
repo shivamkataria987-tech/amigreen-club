@@ -1,0 +1,64 @@
+This section represents the full team structure of Amigreen Club including leadership and core members.
+
+Create a structured Team section for Amigreen Club.
+
+This section should be divided into TWO clearly separated parts:
+
+-------------------------------------
+
+1. LEADERS
+
+This subsection represents the main leadership and management team.
+
+Display the following members with FULL DETAILS:
+
+- Utkarsh Tiwari – President
+- Vivek Balyan – Faculty Coordinator
+- Himanshi Sharma – Secretary
+- Shivam Kataria – Marketing and Managing Director
+
+Design:
+- Show profile cards with:
+  - Image
+  - Name
+  - Role
+- Use grid layout (2 or 4 columns)
+- Highlight this section visually
+
+-------------------------------------
+
+2. CORE TEAM
+
+This subsection represents supporting members.
+
+Display ONLY NAMES (no images required)
+
+Example:
+- Member Name 1
+- Member Name 2
+- Member Name 3
+
+Design:
+- Simple list or minimal layout
+- No cards, no images
+
+-------------------------------------
+
+DESIGN RULES:
+
+- Clearly separate both sections with headings:
+  "Leadership Team" and "Core Team"
+
+- Leadership section should be visually stronger than core team
+
+- Maintain clean spacing and alignment
+
+-------------------------------------
+
+NOTE:
+
+Leadership Message section (Utkarsh & Vivek) is already displayed separately above.
+Do not duplicate message content here.
+Only show profiles in this section.
+
+-------------------------------------

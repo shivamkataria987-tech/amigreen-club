@@ -1,0 +1,87 @@
+Create a professional gallery page for Amigreen Club.
+
+Purpose:
+To showcase images and videos of events, animal welfare activities, and social work.
+
+-------------------------------------
+
+LAYOUT:
+
+- Use a grid or masonry layout
+- Display images in clean rows with equal spacing
+- Responsive design (works on mobile and desktop)
+
+-------------------------------------
+
+CATEGORIES:
+
+Create filter tabs at top:
+
+- All
+- Events
+- Animal Welfare
+- Social Work
+- Videos
+
+-------------------------------------
+
+IMAGE GALLERY:
+
+- Display images from:
+  images/events/
+  images/animal-work/
+  images/social-work/
+
+- Each image should:
+  - Have hover effect (zoom slightly)
+  - Show overlay icon on hover
+
+-------------------------------------
+
+VIDEO GALLERY:
+
+- Display video thumbnails
+- Show play button icon on video
+
+- Clicking video:
+  - Open in popup or modal
+  - Play video
+
+-------------------------------------
+
+INTERACTION:
+
+- Clicking image opens full screen preview (lightbox)
+- User can scroll through images
+
+-------------------------------------
+
+DESIGN:
+
+- Clean, minimal layout
+- Use white/light background
+- Green accents for hover and highlights
+- Rounded corners for images
+
+-------------------------------------
+
+ANIMATIONS:
+
+- Fade-in when scrolling
+- Smooth hover transitions
+
+-------------------------------------
+
+EXTRA:
+
+- Show section title:
+  "Our Gallery"
+
+- Add short subtitle:
+  "A glimpse of our work and impact"
+
+-------------------------------------
+
+NOTE:
+
+This is UI only. Backend filtering and storage will be implemented later.

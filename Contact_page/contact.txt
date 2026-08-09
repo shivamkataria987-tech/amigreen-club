@@ -1,0 +1,21 @@
+Create a Contact page.
+
+Sections:
+
+1. Contact Form:
+- Name
+- Email
+- Message
+
+2. Club Info:
+- Email Amigreen.amity.org
+- Location (Amity University)
+
+3. Social Links
+ - https://www.instagram.com/amigreen_amity?igsh=OWFxZ2l0OGV5cnJ0
+Design:
+- Clean layout
+- Two-column structure
+
+Style:
+- Professional and minimal

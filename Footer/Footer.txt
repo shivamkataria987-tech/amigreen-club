@@ -1,0 +1,30 @@
+Create a professional footer for Amigreen Club.
+
+Sections:
+
+1. About:
+Short description of the club
+
+2. Quick Links:
+- Home
+- About
+- Events
+- Gallery
+- Contact
+
+3. Contact Info:
+- Email
+- Phone (optional)
+- Location: Amity University
+
+4. Social Media:
+- Instagram
+- LinkedIn
+
+Design:
+- Dark background (dark green)
+- White text
+- Clean layout
+
+Style:
+- Minimal and professional
